@@ -189,6 +189,12 @@ terraform apply
 terraform destroy
 ```
 
+### Cost and Cleanup Note
+
+This project creates real AWS resources — an EKS cluster, EC2 worker nodes, and NAT Gateways — and AWS charges for them while they are running. It is not a free-tier-only setup. Run `terraform plan` and review what will be created before you apply, and run `terraform destroy` as soon as you are done testing so you are not paying for infrastructure you are not using.
+
+Note that `terraform destroy` removes the cluster and networking managed by the root configuration. The S3 bucket and DynamoDB table used for the remote state backend are set up separately (see `backend/`), so check those in your AWS account and remove them yourself if you no longer need them.
+
 ---
 
 ## 📈 Future Improvements
